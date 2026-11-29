@@ -7,8 +7,10 @@ updates:
     open-pull-requests-limit: 10
     labels: ["dependencies"]
     ignore:
-      # Keep Microsoft.Extensions.* on the 10.x line (matches the net10.0 target).
+      # Keep Microsoft.Extensions.* and Serilog.Extensions.Hosting on the 10.x line (matches the net10.0 target).
       - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Serilog.Extensions.Hosting"
         update-types: ["version-update:semver-major"]
     groups:
       nuget-minor-patch:
